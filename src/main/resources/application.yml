@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+#eureka:
+#  client:
+#    serviceUrl:
+#      defaultZone: ${EUREKA_SERVER_URL}
+#    register-with-eureka: true
+#    fetch-registry: true
+#  instance:
+#    health-check-url-path: /actuator/health
+#    status-page-url-path: /actuator/info
+#    prefer-ip-address: true
+
+spring:
+  application:
+    name: email-service
+
+  mail:
+    host: ${EMAIL_HOST:sandbox.smtp.mailtrap.io}
+    port: ${EMAIL_PORT:2525}
+    username: ${EMAIL_USERNAME:446b3b504773ad}
+    password: ${EMAIL_PASSWORD:a5b8a14aa6b496}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+
+
+
+springdoc:
+  pathsToMatch: /api/**
+  api-docs:
+    path: /api/v1/email-service/api-docs
+  swagger-ui:
+    path: /api/v1/email-service/docs
+
+logging:
+  level:
+#    org.thymeleaf: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.springframework.boot: INFO
+    com.urutare.stockmuser.service.EmailService: DEBUG
+app:
+  api:
+    key: ${API_KEY:7eebfccb-1a7b-21e9-afac-44ff7c4df2f0}
