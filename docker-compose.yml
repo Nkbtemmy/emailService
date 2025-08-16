@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  email-service:
+    image: email-service
+    container_name: email-service-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - SERVER_PORT=8080
+    ports:
+      - "4005:8080"
+    healthcheck:
+      test: [ "CMD", "wget", "--spider", "-q", "http://localhost:8080/actuator/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - urutare-network
+    volumes:
+      - ./logs:/app/logs
+
+networks:
+  urutare-network:
+    driver: bridge
+    name: urutare-network
